@@ -48,21 +48,49 @@
         .icon-img { width: 35px; height: 35px; border-radius: 8px; }
 
         /* --- PEMUTAR MUSIK --- */
-        .music-player { width: min(340px, 100%); margin: auto; padding: 18px; border-radius: 20px; background: linear-gradient(160deg, rgba(52,152,219,0.18), rgba(255,255,255,0.04)); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
-        .track { display: flex; align-items: center; gap: 12px; text-align: left; }
-        .disc { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,0.25); animation: spin 8s linear infinite; animation-play-state: paused; }
+        .music-wrap { width: min(360px, 100%); margin: auto; container-type: inline-size; }
+        .music-player { aspect-ratio: 928 / 496; padding: 4.6cqw 5.8cqw; display: flex; flex-direction: column; justify-content: space-between; background: #000; color: white; border-radius: 13cqw; box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 15px 35px rgba(0,0,0,0.45); }
+
+        .track { display: flex; align-items: center; gap: 3.5cqw; text-align: left; }
+        .disc { position: relative; width: 16.2cqw; height: 16.2cqw; flex: 0 0 16.2cqw; border-radius: 50%; background: conic-gradient(from 0deg, #111417 0 35deg, #4a4d50 48deg, #111417 62deg 215deg, #4a4d50 228deg, #111417 242deg); animation: spin 5s linear infinite; animation-play-state: paused; }
+        .disc img { position: absolute; inset: 25%; width: 50%; height: 50%; border-radius: 50%; object-fit: cover; filter: grayscale(1) brightness(0.65); }
+        .disc::after { content: ''; position: absolute; inset: 47%; border-radius: 50%; background: #000; }
         .music-player.playing .disc { animation-play-state: running; }
         @keyframes spin { to { transform: rotate(360deg); } }
-        #musicStatus { display: block; font-size: 0.85rem; font-weight: 800; }
-        .track small { font-size: 0.65rem; opacity: 0.6; letter-spacing: 1px; }
-        #wave { display: block; width: 100%; height: 50px; margin: 12px 0 6px; }
-        .seek-row { display: flex; align-items: center; gap: 8px; font-size: 0.65rem; font-variant-numeric: tabular-nums; }
-        .seek-row span { min-width: 30px; }
-        #seek { flex: 1; min-width: 0; height: 22px; accent-color: var(--accent); cursor: pointer; }
-        .music-controls { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 10px; }
-        .btn-music { width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); color: white; }
-        .btn-music svg { width: 18px; height: 18px; fill: currentColor; }
-        #playBtn { width: 52px; height: 52px; background: white; color: var(--dark-bg); }
+        .track-text { flex: 1; min-width: 0; }
+        #musicStatus, #musicSub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #musicStatus { font-size: 4.6cqw; font-weight: 600; }
+        #musicSub { font-size: 3.8cqw; color: #999; margin-top: 0.6cqw; }
+
+        .equalizer { display: flex; align-items: center; justify-content: space-between; width: 6.5cqw; height: 4.6cqw; flex: 0 0 6.5cqw; }
+        .equalizer i { width: 0.8cqw; border-radius: 1cqw; background: #8a8a8a; }
+        .equalizer i:nth-child(1) { height: 38%; }
+        .equalizer i:nth-child(2) { height: 28%; }
+        .equalizer i:nth-child(3) { height: 60%; }
+        .equalizer i:nth-child(4) { height: 85%; }
+        .equalizer i:nth-child(5) { height: 100%; }
+        .playing .equalizer i { animation: bounce 0.9s ease-in-out infinite alternate; }
+        .playing .equalizer i:nth-child(2) { animation-duration: 0.55s; }
+        .playing .equalizer i:nth-child(3) { animation-duration: 0.75s; animation-delay: -0.4s; }
+        .playing .equalizer i:nth-child(4) { animation-duration: 0.5s; animation-delay: -0.2s; }
+        .playing .equalizer i:nth-child(5) { animation-duration: 0.7s; animation-delay: -0.6s; }
+        @keyframes bounce { from { height: 18%; } to { height: 100%; } }
+
+        .seek-row { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; font-size: 3.1cqw; color: #777; font-variant-numeric: tabular-nums; }
+        .seek-row span { min-width: 9cqw; }
+        .seek-row span:first-child { text-align: left; }
+        .seek-row span:last-child { text-align: right; }
+        #seek { --progress: 0%; flex: 1; min-width: 0; height: 24px; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+        #seek::-webkit-slider-runnable-track { height: 5px; border-radius: 5px; background: linear-gradient(to right, #eee var(--progress), #262626 var(--progress)); }
+        #seek::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -3px; border-radius: 50%; background: #fff; }
+        #seek::-moz-range-track { height: 5px; border-radius: 5px; background: #262626; }
+        #seek::-moz-range-progress { height: 5px; border-radius: 5px; background: #eee; }
+        #seek::-moz-range-thumb { width: 11px; height: 11px; border: none; border-radius: 50%; background: #fff; }
+
+        .music-controls { display: flex; justify-content: center; align-items: center; gap: 8cqw; }
+        .btn-music { width: 12cqw; height: 10cqw; border: none; background: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .btn-music:active { transform: scale(0.88); }
+        .btn-music svg { width: 7.4cqw; height: 7.4cqw; fill: currentColor; stroke: currentColor; stroke-linejoin: round; stroke-width: 1.5; }
         #playBtn .i-pause, .playing #playBtn .i-play { display: none; }
         .playing #playBtn .i-pause { display: block; }
         /* ------------------------------ */
@@ -264,26 +292,28 @@
                 <a href="https://www.tiktok.com/@sechstuplee35" target="_blank"><img src="TIKTOK.png" class="icon-img"></a>
             </div>
             
-           <div class="music-player" id="musicPlayer">
+           <div class="music-wrap">
+            <div class="music-player" id="musicPlayer">
                 <div class="track">
-                    <img src="LOGOTUPLE.jpg" alt="" class="disc">
-                    <div>
+                    <div class="disc"><img src="LOGOTUPLE.jpg" alt=""></div>
+                    <div class="track-text">
                         <span id="musicStatus"></span>
-                        <small id="musicSub">🎵 biar enjoy</small>
+                        <span id="musicSub">🎵 biar enjoy</span>
                     </div>
+                    <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
                 </div>
-                <canvas id="wave" aria-hidden="true"></canvas>
                 <div class="seek-row">
                     <span id="timeNow">0:00</span>
                     <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Posisi lagu">
                     <span id="timeTotal">0:00</span>
                 </div>
                 <div class="music-controls">
-                    <button onclick="prevSong()" class="btn-music" aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-                    <button id="playBtn" onclick="toggleMusic()" class="btn-music" aria-label="Putar atau jeda"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-                    <button onclick="nextSong()" class="btn-music" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+                    <button onclick="prevSong()" class="btn-music" aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24"><path d="M11.5 6v12L2 12zM22 6v12l-9.5-6z"/></svg></button>
+                    <button id="playBtn" onclick="toggleMusic()" class="btn-music" aria-label="Putar atau jeda"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1.8"/><rect x="14" y="3" width="5" height="18" rx="1.8"/></svg></button>
+                    <button onclick="nextSong()" class="btn-music" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24"><path d="M2 6l9.5 6L2 18zM12.5 6l9.5 6-9.5 6z"/></svg></button>
                 </div>
                 <audio id="classAudio" preload="metadata"></audio>
+            </div>
             </div>
 
             </div>
@@ -567,12 +597,14 @@ const timeNow = document.getElementById('timeNow');
 const timeTotal = document.getElementById('timeTotal');
 let seeking = false;
 
+const setProgress = () => seek.style.setProperty('--progress', seek.value + '%');
 const formatTime = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}` : '0:00';
 
 function loadSong(index) {
     audio.src = playlist[index].file;
     musicStatus.innerText = playlist[index].title;
     seek.value = 0;
+    setProgress();
     timeNow.innerText = timeTotal.innerText = '0:00';
 }
 
@@ -599,13 +631,13 @@ function prevSong() { changeSong(-1); }
 audio.addEventListener('play', () => {
     player.classList.add('playing');
     musicSub.innerText = "SECHTUPLE Playlist";
-    startWave();
 });
 audio.addEventListener('pause', () => player.classList.remove('playing'));
 audio.addEventListener('loadedmetadata', () => { timeTotal.innerText = formatTime(audio.duration); });
 audio.addEventListener('timeupdate', () => {
     if (seeking || !audio.duration) return;
     seek.value = audio.currentTime / audio.duration * 100;
+    setProgress();
     timeNow.innerText = formatTime(audio.currentTime);
 });
 audio.onended = nextSong;
@@ -613,54 +645,13 @@ audio.onended = nextSong;
 // Slider: saat digeser waktunya ikut berubah, lagu pindah ketika dilepas
 seek.addEventListener('input', () => {
     seeking = true;
+    setProgress();
     timeNow.innerText = formatTime(audio.duration * seek.value / 100);
 });
 seek.addEventListener('change', () => {
     if (audio.duration) audio.currentTime = audio.duration * seek.value / 100;
     seeking = false;
 });
-
-// --- GELOMBANG OMBAK (animasi) ---
-const wave = document.getElementById('wave');
-const pen = wave.getContext('2d');
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-let level = 0.15, phase = 0, frame = null, lastTime = null;
-
-function drawWave() {
-    const w = wave.clientWidth, h = wave.clientHeight, ratio = window.devicePixelRatio || 1;
-    if (wave.width !== Math.round(w * ratio)) { wave.width = Math.round(w * ratio); wave.height = Math.round(h * ratio); }
-    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-    pen.clearRect(0, 0, w, h);
-    [['rgba(52,152,219,0.35)', 15, 1.5, 1, 0], ['rgba(116,185,255,0.45)', 11, 2.3, 1.4, 2], ['rgba(255,255,255,0.25)', 8, 3.1, 1.9, 4]]
-    .forEach(([color, height, waves, speed, shift]) => {
-        pen.beginPath();
-        pen.moveTo(0, h);
-        for (let x = 0; x <= w; x += 4) {
-            const swell = 0.75 + 0.25 * Math.sin(phase * 0.7 + shift + x / 60);
-            pen.lineTo(x, h * 0.55 + Math.sin(x / w * Math.PI * 2 * waves + phase * speed + shift) * height * level * swell);
-        }
-        pen.lineTo(w, h);
-        pen.fillStyle = color;
-        pen.fill();
-    });
-}
-
-function animate(now) {
-    const dt = lastTime === null ? 0 : Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
-    const target = audio.paused ? 0.15 : 1;
-    level += (target - level) * Math.min(dt * 3, 1);
-    phase += dt * 2.2;
-    drawWave();
-    // Berhenti menggambar setelah ombak tenang, biar hemat baterai
-    if (audio.paused && level < 0.17) { frame = null; lastTime = null; return; }
-    frame = requestAnimationFrame(animate);
-}
-function startWave() {
-    if (!calm.matches && frame === null) frame = requestAnimationFrame(animate);
-}
-drawWave();
-window.addEventListener('resize', drawWave);
 
         // ------------------------------------
 
