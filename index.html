@@ -127,12 +127,14 @@
         /* --- GALLERY --- */
         #gallery { background-color: var(--light-bg); color: var(--dark-bg); padding: 80px 0; }
         .gallery-card { border-radius: 20px; overflow: hidden; background: #f8f9fb; box-shadow: 0 10px 20px rgba(0,0,0,0.05); text-align: left; margin-bottom: 25px; }
-        .gallery-img { width: 100%; height: 230px; object-fit: cover; }
+        .gallery-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
         
+        .gallery-img[src="FOTBAR1.jpg"] { object-position: center 62%; }
+
         /* --- PRESTASI --- */
         #prestasi { background-color: var(--dark-bg); color: white; padding: 80px 0; }
         .achievement-card { margin-bottom: 40px; background: none; border: 1px solid rgba(255,255,255,0.1); border-radius: 0; overflow: hidden; }
-        .achievement-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 0; }
+        .achievement-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 0; }
         .achievement-info { padding: 30px 20px; background: white; text-align: left; } 
         .achievement-title { font-size: 1.4rem; font-weight: 800; color: #011640; text-transform: uppercase; } 
         .achievement-desc { font-size: 0.9rem; color: #333; margin-top: 10px; line-height: 1.6; } 
@@ -190,7 +192,7 @@
         body:has(#lightbox[open]) .hamburger-menu { display: none; }
 
         /* --- RESPONSIVE FIX UNTUK LAPTOP --- */
-        @media (min-width: 1024px) {
+        @media (min-width: 900px) {
             .container { max-width: 1100px !important; }
             
             #row-wali { width: 100%; display: flex; justify-content: center; }
@@ -213,6 +215,25 @@
             }
             
             #prestasi-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+            .gallery-card { margin-bottom: 0; }
+            .achievement-card { margin-bottom: 0; background: white; }
+
+            /* About Us tidak melebar terlalu panjang */
+            #about .container { max-width: 760px !important; }
+
+            /* Semua anggota terlihat tanpa harus digeser */
+            #member-scroll { flex-wrap: wrap; justify-content: center; overflow: visible; }
+            #member-scroll .scroll-item { flex: 0 0 124px; }
+            .hint-geser { display: none; }
+
+            /* Footer rapi tiga kolom */
+            footer .container > .footer-logo { grid-column: 1; grid-row: 1; margin: 0; }
+            footer .container > .footer-thankyou { grid-column: 1; grid-row: 2; margin: 0; }
+            footer .container > .footer-section { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+            footer .container > .footer-section + .footer-section { grid-column: 3; }
+            footer .container > .footer-bottom { grid-column: 1 / -1; grid-row: 3; margin: 0; }
+            footer .container { row-gap: 15px !important; }
+
             .hero-header { padding: 100px 20px !important; }
             h1 { font-size: 4rem !important; }
             footer .container {
@@ -274,7 +295,7 @@
             <div id="row-wali" class="row-single"></div>
             <div id="row-lead" class="row-double"></div>
             <div id="row-sesi" class="row-grid"></div>
-            <h3 style="text-align: left; font-size: 1rem; color: white; margin: 40px 0 10px 0; text-transform: uppercase;">Daftar Anggota (Geser ➔)</h3>
+            <h3 style="text-align: left; font-size: 1rem; color: white; margin: 40px 0 10px 0; text-transform: uppercase;">Daftar Anggota <span class="hint-geser">(Geser ➔)</span></h3>
             <div id="member-scroll" class="scroll-container"></div>
         </div>
     </section>
@@ -462,7 +483,7 @@
         }
 
         let currentGalleryPage = 1; 
-        let photosPerPage = window.innerWidth >= 1024 ? 6 : 5; 
+        let photosPerPage = window.innerWidth >= 900 ? 6 : 5; 
 
         let currentCategory = 'semua';
         let shownPhotos = allPhotos;
@@ -572,7 +593,7 @@ audio.onended = nextSong;
 
         // Ganti ukuran layar: susun ulang galeri tanpa reload, jadi lagu tidak mati
         window.addEventListener('resize', () => {
-            const newPerPage = window.innerWidth >= 1024 ? 6 : 5;
+            const newPerPage = window.innerWidth >= 900 ? 6 : 5;
             if (newPerPage !== photosPerPage) {
                 const firstShown = (currentGalleryPage - 1) * photosPerPage;
                 photosPerPage = newPerPage;
