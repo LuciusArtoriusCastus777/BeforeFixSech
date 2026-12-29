@@ -512,7 +512,7 @@
         ];
 
         function initStructure() {
-            const card = (m) => `<a href="${m.ig}" target="_blank" style="text-decoration:none; color:inherit; width:100%;"><div class="member-card"><img src="${m.img}" class="member-img"><span class="member-name">${m.name}</span><span class="member-role">${m.role}</span></div></a>`;
+            const card = (m) => `<a href="${m.ig}" target="_blank" style="text-decoration:none; color:inherit; width:100%;"><div class="member-card"><img src="${m.img}" class="member-img" loading="lazy" decoding="async"><span class="member-name">${m.name}</span><span class="member-role">${m.role}</span></div></a>`;
             document.getElementById('row-wali').innerHTML = `<div style="width:50%">${card(waliKelas)}</div>`;
             leads.forEach(m => document.getElementById('row-lead').innerHTML += card(m));
             sesiMembers.forEach(m => document.getElementById('row-sesi').innerHTML += card(m));
@@ -532,7 +532,7 @@
             container.classList.toggle('single', shownPhotos.length === 1);
             document.querySelector('#gallery .pagination').hidden = shownPhotos.length <= photosPerPage;
             let items = shownPhotos.slice((currentGalleryPage-1)*photosPerPage, currentGalleryPage*photosPerPage);
-            items.forEach(p => { container.innerHTML += `<div class="gallery-card fade-in"><img src="${p.img}" class="gallery-img"><div style="padding:20px;"><h3 style="color: var(--dark-bg);">${p.title}</h3><p style="font-size:0.85rem; opacity:0.7; margin-top:5px;">${p.desc}</p></div></div>`; });
+            items.forEach(p => { container.innerHTML += `<div class="gallery-card fade-in"><img src="${p.img}" class="gallery-img" loading="lazy" decoding="async"><div style="padding:20px;"><h3 style="color: var(--dark-bg);">${p.title}</h3><p style="font-size:0.85rem; opacity:0.7; margin-top:5px;">${p.desc}</p></div></div>`; });
             for (let i = 1; i <= Math.ceil(shownPhotos.length/photosPerPage); i++) { pageNumbers.innerHTML += `<button onclick="goToGalleryPage(${i})" class="btn-page ${i===currentGalleryPage?'active':''}">${i}</button>`; }
             setArrows('gallery', currentGalleryPage, Math.ceil(shownPhotos.length/photosPerPage));
         }
@@ -543,7 +543,7 @@
             const pageNumbers = document.getElementById('prestasi-page-numbers');
             container.innerHTML = ""; pageNumbers.innerHTML = "";
             let items = allPrestasi.slice((currentPrestasiPage-1)*prestasiPerPage, currentPrestasiPage*prestasiPerPage);
-            items.forEach(p => { container.innerHTML += `<div class="achievement-card fade-in"><img src="${p.img}" class="achievement-img"><div class="achievement-info"><h3 class="achievement-title">${p.title}</h3><p class="achievement-desc">${p.desc}</p></div></div>`; });
+            items.forEach(p => { container.innerHTML += `<div class="achievement-card fade-in"><img src="${p.img}" class="achievement-img" loading="lazy" decoding="async"><div class="achievement-info"><h3 class="achievement-title">${p.title}</h3><p class="achievement-desc">${p.desc}</p></div></div>`; });
             for (let i = 1; i <= Math.ceil(allPrestasi.length/prestasiPerPage); i++) { pageNumbers.innerHTML += `<button onclick="goToPrestasiPage(${i})" class="btn-page ${i===currentPrestasiPage?'active':''}">${i}</button>`; }
             setArrows('prestasi', currentPrestasiPage, Math.ceil(allPrestasi.length/prestasiPerPage));
         }
