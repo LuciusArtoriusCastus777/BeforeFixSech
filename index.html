@@ -93,6 +93,25 @@
         .btn-music svg { width: 7.4cqw; height: 7.4cqw; fill: currentColor; stroke: currentColor; stroke-linejoin: round; stroke-width: 1.5; }
         #playBtn .i-pause, .playing #playBtn .i-play { display: none; }
         .playing #playBtn .i-pause { display: block; }
+        .music-controls { position: relative; }
+        .btn-side { position: absolute; top: 50%; transform: translateY(-50%); width: 10cqw; height: 10cqw; border: none; border-radius: 50%; background: none; color: #8a8a8a; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .btn-side svg { width: 6cqw; height: 6cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .btn-side[aria-pressed="true"], .btn-side[aria-expanded="true"] { color: #000; background: #fff; }
+        #shuffleBtn { left: 0; }
+        #listBtn { right: 0; }
+
+        /* --- DAFTAR LAGU --- */
+        .song-panel { margin-top: 10px; padding: 14px 8px 8px; background: #000; border-radius: 24px; box-shadow: 0 0 0 1px rgba(255,255,255,0.14); text-align: left; }
+        .song-panel[hidden] { display: none; }
+        .song-count { font-size: 0.7rem; color: #777; padding: 0 12px 8px; }
+        #songList { list-style: none; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #444 transparent; }
+        #songList button { width: 100%; padding: 9px 12px; border: none; border-radius: 12px; background: none; color: white; font: inherit; text-align: left; cursor: pointer; }
+        #songList button:hover { background: #151515; }
+        #songList button.current { background: #222; }
+        #songList button.current strong { color: #5dade2; }
+        #songList strong, #songList small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #songList strong { font-size: 0.8rem; font-weight: 600; }
+        #songList small { font-size: 0.68rem; color: #888; }
         /* ------------------------------ */
 
         /* --- CONTAINER --- */
@@ -308,11 +327,17 @@
                     <span id="timeTotal">0:00</span>
                 </div>
                 <div class="music-controls">
+                    <button id="shuffleBtn" class="btn-side" aria-label="Acak lagu" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c5 0 7-10 12-10h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
                     <button onclick="prevSong()" class="btn-music" aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24"><path d="M11.5 6v12L2 12zM22 6v12l-9.5-6z"/></svg></button>
                     <button id="playBtn" onclick="toggleMusic()" class="btn-music" aria-label="Putar atau jeda"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1.8"/><rect x="14" y="3" width="5" height="18" rx="1.8"/></svg></button>
                     <button onclick="nextSong()" class="btn-music" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24"><path d="M2 6l9.5 6L2 18zM12.5 6l9.5 6-9.5 6z"/></svg></button>
+                    <button id="listBtn" class="btn-side" aria-label="Daftar lagu" aria-expanded="false" aria-controls="songPanel"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
                 </div>
                 <audio id="classAudio" preload="metadata"></audio>
+            </div>
+            <div class="song-panel" id="songPanel" hidden>
+                <div class="song-count" id="songCount"></div>
+                <ul id="songList"></ul>
             </div>
             </div>
 
@@ -587,11 +612,40 @@
 // 1. Upload file MP3 ke folder yang sama dengan index.html
 // 2. Salin satu baris di bawah, ganti nama file dan judulnya
 // 3. Jangan lupa koma di akhir baris
-// Contoh:  { file: "LAGUBARU.mp3", title: "Judul Lagunya" },
+// Contoh:  { file: "LAGUBARU.mp3", title: "Judul Lagunya", artist: "Penyanyinya" },
 const playlist = [
     { file: "SORROWFULL.mp3", title: "A Sorrowful Reunion" },
     { file: "LAURA.mp3", title: "Laura Palmer's Theme" },
-    { file: "18.mp3", title: "18-One Direction" },
+    { file: "18.mp3", title: "18", artist: "One Direction" },
+    { file: "Boom Clap X Roses.mp3", title: "Boom Clap X Roses" },
+    { file: "Chrisye - Untukku.mp3", title: "Untukku", artist: "Chrisye" },
+    { file: "CJR - Lebih Baik.mp3", title: "Lebih Baik", artist: "CJR" },
+    { file: "DJ Snake - Let Me Love You.mp3", title: "Let Me Love You", artist: "DJ Snake" },
+    { file: "DJ Snake - Middle.mp3", title: "Middle", artist: "DJ Snake" },
+    { file: "Feast - Nina.mp3", title: "Nina", artist: "Feast" },
+    { file: "Forever Young.mp3", title: "Forever Young" },
+    { file: "Hindia - Cincin.mp3", title: "Cincin", artist: "Hindia" },
+    { file: "Hindia - everything u are.mp3", title: "everything u are", artist: "Hindia" },
+    { file: "Hindia - Kita ke Sana.mp3", title: "Kita ke Sana", artist: "Hindia" },
+    { file: "Hindia - Ramai Sepi Bersama.mp3", title: "Ramai Sepi Bersama", artist: "Hindia" },
+    { file: "Hindia - Rumah Ke Rumah.mp3", title: "Rumah Ke Rumah", artist: "Hindia" },
+    { file: "Hindia ft. Rara Sekar - Membasuh.mp3", title: "Membasuh", artist: "Hindia ft. Rara Sekar" },
+    { file: "HIVI! - Teman Sejati.mp3", title: "Teman Sejati", artist: "HIVI!" },
+    { file: "Iwan Fals - Jendela Kelas I.mp3", title: "Jendela Kelas I", artist: "Iwan Fals" },
+    { file: "Lyla - Magic.mp3", title: "Magic", artist: "Lyla" },
+    { file: "Perunggu - Ini Abadi.mp3", title: "Ini Abadi", artist: "Perunggu" },
+    { file: "Plain White T's - Hey There Delilah.mp3", title: "Hey There Delilah", artist: "Plain White T's" },
+    { file: "She & Him - I Thought I Saw Your Face Today.mp3", title: "I Thought I Saw Your Face Today", artist: "She & Him" },
+    { file: "Sheila On 7 - Sahabat Sejati.mp3", title: "Sahabat Sejati", artist: "Sheila On 7" },
+    { file: "Sheila On 7 - Tunggu Aku Di Jakarta.mp3", title: "Tunggu Aku Di Jakarta", artist: "Sheila On 7" },
+    { file: "Slipping Through My Fingers.mp3", title: "Slipping Through My Fingers" },
+    { file: "So7-Kita.mp3", title: "Kita", artist: "Sheila On 7" },
+    { file: "So7-Sebuah Kisah Klasik.mp3", title: "Sebuah Kisah Klasik", artist: "Sheila On 7" },
+    { file: "The Chainsmokers - Closer.mp3", title: "Closer", artist: "The Chainsmokers" },
+    { file: "The Panasdalam Bank - Kaulah Ahlinya Bagiku.mp3", title: "Kaulah Ahlinya Bagiku", artist: "The Panasdalam Bank" },
+    { file: "TULUS - Monokrom.mp3", title: "Monokrom", artist: "TULUS" },
+    { file: "TULUS - Tujuh Belas.mp3", title: "Tujuh Belas", artist: "TULUS" },
+    { file: "Utopia - Hujan.mp3", title: "Hujan", artist: "Utopia" },
 ];
 
 let currentSongIndex = 0;
@@ -627,17 +681,64 @@ function toggleMusic() {
     if (audio.paused) playSong(); else audio.pause();
 }
 
+// urutan putar: berurutan, atau diacak kalau tombol acak menyala
+let playOrder = playlist.map((song, i) => i);
+
 function changeSong(step) {
-    currentSongIndex = (currentSongIndex + step + playlist.length) % playlist.length;
+    const next = (playOrder.indexOf(currentSongIndex) + step + playOrder.length) % playOrder.length;
+    currentSongIndex = playOrder[next];
     loadSong(currentSongIndex);
     playSong();
 }
 function nextSong() { changeSong(1); }
 function prevSong() { changeSong(-1); }
 
+document.getElementById('shuffleBtn').addEventListener('click', e => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', on);
+    playOrder = playlist.map((song, i) => i);
+    if (on) {
+        for (let i = playOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [playOrder[i], playOrder[j]] = [playOrder[j], playOrder[i]];
+        }
+    }
+});
+
+// --- DAFTAR LAGU ---
+const listBtn = document.getElementById('listBtn');
+const songPanel = document.getElementById('songPanel');
+const songList = document.getElementById('songList');
+document.getElementById('songCount').innerText = `${playlist.length} lagu`;
+playlist.forEach((song, i) => {
+    const button = document.createElement('button');
+    const title = document.createElement('strong');
+    const artist = document.createElement('small');
+    title.textContent = song.title || song.file;
+    artist.textContent = song.artist || "SECHTUPLE Playlist";
+    button.append(title, artist);
+    button.onclick = () => { currentSongIndex = i; loadSong(i); playSong(); };
+    const item = document.createElement('li');
+    item.append(button);
+    songList.append(item);
+});
+function markCurrent() {
+    songList.querySelectorAll('button').forEach((b, i) => b.classList.toggle('current', i === currentSongIndex));
+}
+listBtn.addEventListener('click', () => {
+    songPanel.hidden = !songPanel.hidden;
+    listBtn.setAttribute('aria-expanded', !songPanel.hidden);
+    if (!songPanel.hidden) {
+        const current = songList.querySelector('.current');
+        songList.scrollTop += current.getBoundingClientRect().top - songList.getBoundingClientRect().top;
+    }
+});
+markCurrent();
+
 audio.addEventListener('play', () => {
+    markCurrent();
     player.classList.add('playing');
-    musicSub.innerText = "SECHTUPLE Playlist";
+    musicSub.innerText = playlist[currentSongIndex].artist || "SECHTUPLE Playlist";
 });
 audio.addEventListener('pause', () => player.classList.remove('playing'));
 audio.addEventListener('loadedmetadata', () => { timeTotal.innerText = formatTime(audio.duration); });
