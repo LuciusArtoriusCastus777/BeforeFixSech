@@ -582,9 +582,19 @@
         });
 
 // --- LOGIC MUSIK PLAYLIST SECHTUPLE ---
+// ===== DAFTAR LAGU =====
+// Cara nambah lagu:
+// 1. Upload file MP3 ke folder yang sama dengan index.html
+// 2. Salin satu baris di bawah, ganti nama file dan judulnya
+// 3. Jangan lupa koma di akhir baris
+// Contoh:  { file: "LAGUBARU.mp3", title: "Judul Lagunya" },
 const playlist = [
     { file: "SORROWFULL.mp3", title: "A Sorrowful Reunion" },
     { file: "LAURA.mp3", title: "Laura Palmer's Theme" },
+{ file: "18.mp3", tittle: "18" },
+{ file: "", tittle: "" },
+{ file: "", tittle: "" },
+{ file: "", tittle: "" },
 ];
 
 let currentSongIndex = 0;
@@ -612,7 +622,7 @@ loadSong(currentSongIndex);
 
 function playSong() {
     audio.play().catch(err => {
-        if (err.name !== 'AbortError') musicSub.innerText = "Lagu gagal diputar, coba lagi";
+        if (err.name !== 'AbortError' && !audio.error) musicSub.innerText = "Lagu gagal diputar, coba lagi";
     });
 }
 
@@ -641,6 +651,11 @@ audio.addEventListener('timeupdate', () => {
     timeNow.innerText = formatTime(audio.currentTime);
 });
 audio.onended = nextSong;
+// Kasih tahu kalau nama file di daftar lagu tidak cocok
+audio.addEventListener('error', () => {
+    player.classList.remove('playing');
+    musicSub.innerText = `File ${playlist[currentSongIndex].file} tidak ketemu`;
+});
 
 // Slider: saat digeser waktunya ikut berubah, lagu pindah ketika dilepas
 seek.addEventListener('input', () => {
