@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xii6sechtuple-zsdr.vercel.app/sitemap.xml
