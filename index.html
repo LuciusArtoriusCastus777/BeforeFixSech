@@ -13,7 +13,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --accent: #3498db; 
@@ -338,6 +338,10 @@
         .confetti { position: fixed; top: -12px; width: 8px; height: 14px; pointer-events: none; animation: fall 2.6s linear forwards; }
         @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
 
+        /* --- PHOTOBOOTH --- */
+        #photobooth { background: var(--dark-bg); color: white; padding: 80px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); }
+        #photobooth .title-light { margin-bottom: 8px; }
+        .booth-open { padding: 14px 34px; border: none; border-radius: 14px; background: white; color: var(--dark-bg); font: inherit; font-weight: 800; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -351,6 +355,7 @@
             <a href="#gallery">📸 Galeri Memori</a>
             <a href="#prestasi">🏆 Prestasi</a>
             <a href="#game">🎮 Game Kelas</a>
+            <a href="#photobooth">📷 Photobooth</a>
         </div>
     </nav>
 
@@ -465,6 +470,14 @@
                 <button class="game-card" data-game="kartu"><b>🃏</b><strong>Cocokkan Kartu</strong><small id="best-kartu"></small></button>
                 <button class="game-card" disabled><b>🧠</b><strong>Kuis Kelas</strong><small>Segera hadir</small></button>
             </div>
+        </div>
+    </section>
+
+    <section id="photobooth">
+        <div class="container fade-in">
+            <h2 class="title-light">Photobooth</h2>
+            <p class="section-desc">Foto bareng bingkai SECHTUPLE, atur sesukamu, lalu simpan buat story.</p>
+            <button class="booth-open" data-booth>📷 Mulai Foto</button>
         </div>
     </section>
 
@@ -1102,5 +1115,6 @@ seek.addEventListener('change', () => {
     })();
     </script>
 
+    <script src="photobooth.js"></script>
 </body>
 </html>
