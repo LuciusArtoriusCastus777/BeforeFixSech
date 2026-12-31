@@ -1053,6 +1053,7 @@ const playlist = [
     { file: "TULUS - Monokrom.mp3", title: "Monokrom", artist: "TULUS" },
     { file: "TULUS - Tujuh Belas.mp3", title: "Tujuh Belas", artist: "TULUS" },
     { file: "Utopia - Hujan.mp3", title: "Hujan", artist: "Utopia" },
+    { file: "Last Christmas.mp3", title: "Last Christmas", artist: "Wham!" },
 ];
 
 let currentSongIndex = 0;
@@ -1586,6 +1587,315 @@ seek.addEventListener('change', () => {
         area.addEventListener('pointerdown', e => { const a = kartu(e); if (a) a.classList.add('tekan'); });
         area.addEventListener('pointerup', lepas);
         area.addEventListener('pointercancel', lepas);
+    })();
+    </script>
+    <!-- ===== MUSIM LIBURAN: salju + kembang api (tombol muncul 20 Des - 7 Jan) ===== -->
+    <style>
+    .salju { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:999; }
+    .tb-topi { position:absolute; z-index:3; margin:0; transform:rotate(-22deg); pointer-events:none; filter:drop-shadow(0 4px 6px rgba(0,8,32,.35)); animation:tb-muncul .7s cubic-bezier(.3,1.5,.5,1) both; }
+    .tb-tumpuk { position:absolute; left:0; top:0; width:100%; height:100%; margin:0; overflow:visible; pointer-events:none; fill:#fdfeff; filter:drop-shadow(0 3px 3px rgba(60,100,170,.45)); animation:tb-turun 1.2s ease-out both; }
+    @keyframes tb-turun { from { opacity:0; transform:translateY(-14px); } }
+    .tb-bersalju { position:relative; }
+    .game-card.tb-bersalju { overflow:visible; }
+    .tb-berlampu { position:relative; }
+    .tb-lampu { position:absolute; left:14px; right:14px; top:14px; height:46px; margin:0; pointer-events:none; animation:tb-turun 1s ease-out both; }
+    .tb-lampu svg { position:absolute; inset:0; overflow:visible; fill:none; stroke:#56678f; stroke-width:1.5; }
+    .tb-lampu i { position:absolute; width:11px; height:14px; margin:4px 0 0 -5.5px; border-radius:50% 50% 50% 50% / 42% 42% 58% 58%; background:var(--w); opacity:.35; transition:opacity .25s, box-shadow .25s; }
+    .tb-lampu i::before { content:''; position:absolute; left:3px; top:-4px; width:5px; height:5px; background:#56678f; border-radius:1px; }
+    .tb-lampu i.nyala { opacity:1; box-shadow:0 0 8px 2px var(--w), 0 0 18px 5px color-mix(in srgb, var(--w) 45%, transparent); }
+    #gallery.tb-berkereta { position:relative; padding-top:272px; }
+    .tb-adegan { position:absolute; left:10px; right:10px; top:10px; height:232px; margin:0; overflow:hidden; border-radius:28px; background:linear-gradient(#081433 0%, #142a5c 60%, #31518c 100%); box-shadow:0 14px 30px rgba(8,20,51,.25); pointer-events:none; animation:tb-turun 1s ease-out both; }
+    .tb-hutan { position:absolute; inset:0; width:100%; height:100%; margin:0; }
+    .tb-terbang { position:absolute; top:22px; left:0; width:min(340px,90%); margin:0; animation:tb-lintas 13s linear infinite; }
+    .tb-terbang svg { display:block; width:100%; height:auto; overflow:visible; animation:tb-ayun 1.7s ease-in-out infinite alternate; }
+    @keyframes tb-lintas { from { left:100%; } to { left:-100%; } }
+    @keyframes tb-ayun { from { transform:translateY(-4px) rotate(-1deg); } to { transform:translateY(7px) rotate(1.5deg); } }
+    @media (min-width:900px) { .tb-terbang { width:390px; animation-duration:20s; } @keyframes tb-lintas { from { left:100%; } to { left:-400px; } } }
+    @media (prefers-reduced-motion:reduce) { .tb-terbang { animation:none; left:5%; } .tb-terbang svg { animation:none; } }
+    .tb-tombol { position:fixed; top:68px; right:14px; z-index:1000; width:46px; height:46px; box-sizing:border-box; padding:0; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(10,27,61,.62); color:#ffd978; cursor:pointer; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px rgba(0,8,32,.35); -webkit-backdrop-filter:blur(12px) saturate(1.6); backdrop-filter:blur(12px) saturate(1.6); transition:transform .25s cubic-bezier(.3,1.5,.5,1); }
+    .tb-tombol:active { transform:scale(.88); }
+    .tb-tombol svg { width:25px; height:25px; }
+    body:has(dialog[open]) .tb-tombol { display:none; }
+    .tb-layar { position:fixed; inset:0; width:100%; height:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:24px; border:0; background:rgba(3,9,28,.93); color:#fff; overflow:hidden; }
+    .tb-layar[open] { display:grid; place-items:center; }
+    .tb-layar canvas { position:absolute; inset:0; width:100%; height:100%; }
+    .tb-kartu { position:relative; width:min(100%,380px); text-align:center; padding:34px 24px 26px; border-radius:32px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 25px 60px rgba(0,0,0,.45); -webkit-backdrop-filter:blur(10px) saturate(1.5); backdrop-filter:blur(10px) saturate(1.5); animation:tb-muncul .6s .5s cubic-bezier(.3,1.4,.5,1) both; }
+    .tb-kartu h2 { margin:0; font-family:'Bricolage Grotesque',sans-serif; font-size:2rem; line-height:1.1; color:#fff; }
+    .tb-kartu h2 span { display:block; font-size:4.2rem; color:#ffd978; }
+    .tb-kartu p { margin:14px 0 22px; font-size:.92rem; line-height:1.6; color:#dbe3f2; }
+    .tb-kartu button { border:0; border-radius:999px; padding:12px 34px; font:inherit; font-weight:700; background:#fff; color:#0a1b3d; cursor:pointer; }
+    @keyframes tb-muncul { from { opacity:0; transform:translateY(24px) scale(.9); } }
+    @media (min-width:900px) { .tb-tombol { top:14px; } }
+    @media (prefers-reduced-motion:reduce) { .tb-kartu { animation:none; } }
+    </style>
+    <script>
+    (() => {
+        const kini = new Date(), bln = kini.getMonth(), tgl = kini.getDate();
+        if (!((bln === 11 && tgl >= 20) || (bln === 0 && tgl <= 7))) return;
+        const tahun = bln === 11 ? kini.getFullYear() + 1 : kini.getFullYear();
+        const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const acak = (a, b) => a + Math.random() * (b - a);
+        function pas(kanvas) {
+            const r = Math.min(devicePixelRatio || 1, 2);
+            kanvas.width = innerWidth * r; kanvas.height = innerHeight * r;
+            const c = kanvas.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0); return c;
+        }
+
+        // --- suasana liburan: baru muncul setelah tombol kembang api ditekan ---
+        let sudah = false;
+        function hujanSalju() {
+            const kanvas = document.createElement('canvas');
+            kanvas.className = 'salju'; kanvas.setAttribute('aria-hidden', 'true');
+            document.body.append(kanvas);
+            let c = pas(kanvas), lalu = performance.now();
+            addEventListener('resize', () => c = pas(kanvas));
+            const serpih = Array.from({ length: innerWidth < 700 ? 45 : 90 }, () =>
+                ({ x: acak(0, innerWidth), y: acak(-innerHeight, 0), r: acak(1.2, 3.6), v: acak(45, 90), f: acak(0, 7) }));
+            requestAnimationFrame(function turun(t) {
+                const dt = Math.max(0, Math.min((t - lalu) / 1000, .05)); lalu = t;
+                c.clearRect(0, 0, innerWidth, innerHeight);
+                // bayangan kebiruan supaya salju tetap terlihat di latar putih
+                c.fillStyle = 'rgba(255,255,255,.95)'; c.strokeStyle = 'rgba(90,130,200,.45)'; c.lineWidth = .8;
+                serpih.forEach(s => {
+                    s.y += s.v * dt; s.x += Math.sin(t / 1400 + s.f) * 14 * dt;
+                    if (s.y > innerHeight + 5) { s.y = -5; s.x = acak(0, innerWidth); }
+                    c.beginPath(); c.arc(s.x, s.y, s.r, 0, 7); c.fill(); c.stroke();
+                });
+                requestAnimationFrame(turun);
+            });
+        }
+
+        // topi santa di logo
+        function topiSanta() {
+            const logo = document.querySelector('.logo-kelas');
+            if (!logo) return;
+            logo.insertAdjacentHTML('afterend', '<svg class="tb-topi" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 74C24 40 46 10 70 10c22 0 34 20 38 46l-10 4C93 46 86 38 80 38c6 12 12 24 14 36z" fill="#d62839"/><path d="M70 10c22 0 34 20 38 46l-10 4C94 42 84 28 62 24z" fill="#b51e2e"/><rect x="10" y="68" width="94" height="24" rx="12" fill="#fff"/><circle cx="104" cy="62" r="13" fill="#fff"/></svg>');
+            const topi = logo.nextElementSibling;
+            const letak = () => {
+                const l = logo.offsetWidth;
+                topi.style.width = l * .86 + 'px';
+                topi.style.left = logo.offsetLeft - l * .2 + 'px';
+                topi.style.top = logo.offsetTop - l * .38 + 'px';
+            };
+            letak(); addEventListener('resize', letak); addEventListener('load', letak);
+        }
+
+        // salju menumpuk dan meleleh di atas pemutar musik
+        function tumpukanSalju(kotak, skala) {
+            kotak.classList.add('tb-bersalju');
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', 'tb-tumpuk'); svg.setAttribute('aria-hidden', 'true');
+            const isi = document.createElementNS(svg.namespaceURI, 'path');
+            svg.append(isi); kotak.append(svg);
+            function gambar() {
+                const L = kotak.offsetWidth, r = Math.min(parseFloat(getComputedStyle(kotak).borderTopLeftRadius) || 30, L / 3);
+                const busur = r * Math.PI * .42, datar = L - 2 * r, total = busur * 2 + datar;
+                const tetes = [[.07, 14, 7], [.2, 7, 9], [.34, 17, 6], [.52, 6, 12], [.66, 12, 6], [.8, 6, 10], [.93, 18, 7]];
+                const luar = [], dalam = [];
+                for (let i = 0; i <= 160; i++) {
+                    const u = i / 160, s = u * total;
+                    let x, y, nx = 0, ny = -1;
+                    if (s < busur || s > busur + datar) {
+                        const kiri = s < busur;
+                        const sudut = kiri ? -Math.PI / 2 - (busur - s) / r : -Math.PI / 2 + (s - busur - datar) / r;
+                        nx = Math.cos(sudut); ny = Math.sin(sudut);
+                        x = (kiri ? r : L - r) + nx * r; y = r + ny * r;
+                    } else { x = r + s - busur; y = 0; }
+                    const ujung = Math.min(1, Math.min(u, 1 - u) * 14);
+                    const atas = (7 + 3 * Math.sin(u * 23) + 2 * Math.sin(u * 61)) * ujung * skala;
+                    let bawah = 4 + 1.5 * Math.sin(u * 40);
+                    tetes.forEach(([p, panjang, lebar]) => bawah += panjang * Math.exp(-Math.pow((s - p * total) / lebar, 4)));
+                    bawah *= ujung * skala;
+                    luar.push(`${(x + nx * atas).toFixed(1)} ${(y + ny * atas).toFixed(1)}`);
+                    dalam.push(`${(x - nx * bawah).toFixed(1)} ${(y - ny * bawah).toFixed(1)}`);
+                }
+                isi.setAttribute('d', 'M' + luar.join('L') + 'L' + dalam.reverse().join('L') + 'Z');
+            }
+            gambar(); new ResizeObserver(gambar).observe(kotak);
+        }
+
+        // lampu kelap-kelip di atas About Us
+        function lampuHias() {
+            const about = document.getElementById('about');
+            if (!about) return;
+            const tali = document.createElement('div');
+            tali.className = 'tb-lampu'; tali.setAttribute('aria-hidden', 'true');
+            about.classList.add('tb-berlampu');
+            about.append(tali);
+            const warna = ['#ffc62e', '#3d9bff', '#ffd98a', '#ff5d6c'];
+            let bohlam = [];
+            function pasang() {
+                const L = tali.offsetWidth, n = Math.max(9, Math.round(L / 36));
+                // dua lengkungan tali di HP, lebih banyak di layar lebar
+                const lengkung = Math.max(1, Math.round(L / 420)), turun = 16;
+                const y = x => 6 + turun * Math.sin(Math.PI * ((x / L * lengkung) % 1));
+                let d = 'M0 6';
+                for (let x = 4; x <= L; x += 4) d += `L${x} ${y(x).toFixed(1)}`;
+                tali.innerHTML = `<svg width="100%" height="100%"><path d="${d}L${L} 6"/></svg>`;
+                bohlam = Array.from({ length: n }, (_, i) => {
+                    const x = (i + .5) * L / n, b = document.createElement('i');
+                    b.style.left = x + 'px'; b.style.top = y(x) + 'px';
+                    b.style.setProperty('--w', warna[i % warna.length]);
+                    if (Math.random() < .65) b.className = 'nyala';
+                    tali.append(b);
+                    return b;
+                });
+            }
+            pasang(); new ResizeObserver(pasang).observe(tali);
+            if (!tenang) setInterval(() => bohlam.forEach(b => { if (Math.random() < .35) b.classList.toggle('nyala'); }), 420);
+        }
+
+        // Santa naik kereta rusa di atas hutan malam (di atas Memory Gallery)
+        function keretaSanta() {
+            const galeri = document.getElementById('gallery');
+            if (!galeri) return;
+            const gerak = (nilai, dur, mulai = 0, jenis = 'rotate') => tenang ? '' : `<animateTransform attributeName="transform" type="${jenis}" values="${nilai}" dur="${dur}s" begin="${-mulai}s" repeatCount="indefinite"/>`;
+
+            // kaki dua ruas supaya lututnya menekuk waktu berlari
+            const kaki = (x, y, depan, warna, fase) => `<g transform="translate(${x} ${y})"><g>${gerak(depan ? '38;5;-34;0;38' : '-36;0;34;8;-36', .62, fase)}
+                <path d="M0 0L0 11" stroke="${warna}" stroke-width="5" stroke-linecap="round"/>
+                <g transform="translate(0 11)"><g>${gerak(depan ? '8;0;14;80;8' : '-10;-70;-8;0;-10', .62, fase)}<path d="M0 0L0 10" stroke="${warna}" stroke-width="3.200" stroke-linecap="round"/><path d="M-2.500 9h5l1 4h-7z" fill="#2a1709"/></g></g></g></g>`;
+            const rusa = (x, y, fase, hidung) => `<g transform="translate(${x} ${y})"><g>${gerak('0 0;0 -3.500;0 0;0 1;0 0', .62, fase, 'translate')}
+                ${kaki(19, 27, true, '#6e431f', fase + .08)}${kaki(43, 27, false, '#6e431f', fase + .08)}
+                <path d="M48 17q9-6 8 4z" fill="#f5e6d0"/>
+                <path d="M12 22C14 13 30 13 40 15C52 15 54 30 44 32C36 34 24 33 17 31C11 29 10 26 12 22Z" fill="#a8703c"/>
+                <path d="M18 31q13 4 26-1q-10 6-26 1z" fill="#e9cfa9"/>
+                <path d="M13 26C8 20 5 14 4 8L14 4C16 12 20 17 24 19Z" fill="#a8703c"/>
+                <path d="M10 1L17-4L14 5Z" fill="#8a5a2b"/>
+                <ellipse cx="6" cy="6" rx="9" ry="7" transform="rotate(-20 6 6)" fill="#b47c46"/><ellipse cx="0" cy="9" rx="5" ry="4" fill="#e9cfa9"/>
+                <path d="M9 0C8-8 10-14 18-19M10-7L3-13M12-13l-2-8M15-16l8 0M12 0C15-7 21-9 27-9M21-8l3-7" stroke="#d9b98a" stroke-width="2.200" stroke-linecap="round" fill="none"/>
+                <circle cx="5" cy="4" r="1.700" fill="#1b0f08"/><circle cx="-4" cy="8" r="2.800" fill="${hidung}"/>${hidung === '#ff2d3d' ? '<circle cx="-4" cy="8" r="6" fill="#ff2d3d" opacity=".35"/>' : ''}
+                <path d="M9 17q8 2 13-4" stroke="#d62839" stroke-width="3.500" fill="none"/><circle cx="13" cy="20" r="2.600" fill="#ffc62e"/><path d="M28 15q4 9 0 18" stroke="#2f7d4f" stroke-width="3" fill="none"/>
+                ${kaki(23, 29, true, '#94602f', fase)}${kaki(39, 29, false, '#94602f', fase)}
+            </g></g>`;
+
+            const kereta = `<g transform="translate(178 -2)"><g>${gerak('0 0;0 2;0 0;0 -2;0 0', 1.3, 0, 'translate')}
+                <path d="M50 26C38 6 52-8 66-2C86-10 98 10 84 28Z" fill="#9c6b32"/><path d="M60 0q8 6 16-1" stroke="#ffc62e" stroke-width="2.500" fill="none"/>
+                <rect x="70" y="-12" width="13" height="13" rx="1.500" transform="rotate(14 76 -6)" fill="#2f9e62"/><path d="M76-13v14M69-7l14 3" stroke="#ffd98a" stroke-width="2"/>
+                <rect x="56" y="-14" width="11" height="12" rx="1.500" transform="rotate(-12 61 -8)" fill="#3d9bff"/><path d="M62-15l-2 14" stroke="#fff" stroke-width="2"/>
+                <path d="M16 14Q28 2 40 14L42 34H16Z" fill="#d62839"/><rect x="17" y="24" width="24" height="4" fill="#2b2b2b"/><rect x="25" y="23" width="7" height="6" fill="#ffc62e"/>
+                <g transform="translate(36 15)"><g>${gerak('-8;28;-8', .9)}<path d="M0 0L11-12" stroke="#d62839" stroke-width="7" stroke-linecap="round"/><circle cx="13" cy="-14" r="4" fill="#fff"/></g></g>
+                <circle cx="27" cy="4" r="9" fill="#f2c4a0"/><circle cx="23" cy="2" r="1.300" fill="#222"/><circle cx="20" cy="6" r="2.400" fill="#f09a86"/>
+                <path d="M16 7q0 9 5 11q3 5 8 2q8-2 8-13q-6 6-12 3q-4-2-9-3z" fill="#fff"/>
+                <path d="M18-3C22-20 40-20 50-6L43-2C40-8 37-9 36-3Z" fill="#d62839"/><rect x="16" y="-5" width="23" height="7" rx="3.500" fill="#fff"/><circle cx="50" cy="-5" r="4.500" fill="#fff"/>
+                <path d="M16 18L4 28" stroke="#d62839" stroke-width="7" stroke-linecap="round"/><circle cx="3" cy="29" r="3.600" fill="#2b2b2b"/>
+                <path d="M2 24C6 34 14 36 28 34H62C74 33 74 22 76 12C86 10 92 18 86 22C90 40 78 50 62 50H24C10 50 2 42 2 24Z" fill="#c1121f" stroke="#ffc62e" stroke-width="2.200"/>
+                <path d="M14 42q10-9 20 0t22 0t20-4" stroke="#ffd98a" stroke-width="1.600" fill="none"/>
+                <path d="M22 50v8M62 50v8M-2 49C-6 62 10 58 20 58H72C86 58 92 50 84 47" stroke="#e8b64a" stroke-width="3.500" stroke-linecap="round" fill="none"/>
+            </g></g>`;
+
+            const kilau = tenang ? '' : Array.from({ length: 9 }, (_, i) => `<circle cx="${272 + i * 9}" cy="${24 + (i * 37 % 30)}" r="${1 + i % 3 * .6}" fill="#ffe9a8"><animate attributeName="opacity" values="0;1;0" dur="${.7 + i % 4 * .2}s" begin="${-i * .17}s" repeatCount="indefinite"/></circle>`).join('');
+            const terbang = `<div class="tb-terbang"><svg viewBox="-14 -30 372 100">
+                <path d="M14 20Q45 38 78 24Q110 40 142 24Q170 46 192 30" stroke="#ffd98a" stroke-width="1.400" fill="none"/>
+                ${rusa(0, 0, 0, '#ff2d3d')}${rusa(64, 4, .2, '#2a1709')}${rusa(128, 1, .41, '#2a1709')}${kereta}${kilau}</svg></div>`;
+
+            // --- hutan: tiga lapis, bentuk dan jarak pohon acak ---
+            const pinus = (h, warna, salju) => {
+                const n = 3 + Math.floor(Math.random() * 3), lebar = h * acak(.24, .36);
+                let isi = `<path d="M0 0v${-h * .14}" stroke="#3b2a1e" stroke-width="${h * .08}"/>`;
+                for (let i = 0; i < n; i++) {
+                    const w = lebar * (1 - i / (n + .6)), bawah = -h * .1 - i * h * .8 / n, atas = bawah - h * 1.55 / n;
+                    const kiri = -w * acak(.85, 1.15), kanan = w * acak(.85, 1.15);
+                    isi += `<path d="M0 ${atas}Q${kiri * .35} ${bawah - (bawah - atas) * .35} ${kiri} ${bawah}Q${kiri * .5} ${bawah - h * .06} ${kiri * .2} ${bawah + h * .015}Q0 ${bawah - h * .05} ${kanan * .35} ${bawah + h * .02}Q${kanan * .6} ${bawah - h * .06} ${kanan} ${bawah - h * .01}Q${kanan * .35} ${bawah - (bawah - atas) * .35} 0 ${atas}Z" fill="${warna}"/>`;
+                    if (salju) isi += `<path d="M0 ${atas}Q${kiri * .2} ${atas + (bawah - atas) * .4} ${kiri * .55} ${atas + (bawah - atas) * .62}q${w * .2} ${-h * .025} ${w * .3} ${h * .012}q${w * .18} ${-h * .03} ${w * .34} ${-h * .004}L${kanan * .42} ${atas + (bawah - atas) * .55}Q${kanan * .16} ${atas + (bawah - atas) * .35} 0 ${atas}Z" fill="${salju}"/>`;
+                }
+                return isi;
+            };
+            const gundul = h => `<path d="M0 0C-1 ${-h * .3} 2 ${-h * .6} 0 ${-h}M0 ${-h * .35}L${-h * .22} ${-h * .62}M${-h * .12} ${-h * .5}l${-h * .13} ${-h * .03}M0 ${-h * .52}L${h * .24} ${-h * .78}M${h * .13} ${-h * .66}l${h * .15} 0M0 ${-h * .72}l${-h * .13} ${-h * .16}" stroke="#8a93b5" stroke-width="${Math.max(1.200, h * .032)}" stroke-linecap="round" fill="none"/>`;
+            const lampuPohon = h => Array.from({ length: 7 }, (_, i) => {
+                const y = -h * (.2 + i * .095), x = (i % 2 ? 1 : -1) * h * .16 * (1 - i / 8);
+                return `<circle cx="${x}" cy="${y}" r="2.200" fill="${['#ffc62e', '#ff5d6c', '#3d9bff'][i % 3]}">${tenang ? '' : `<animate attributeName="opacity" values="1;.25;1" dur="${acak(.8, 1.8)}s" repeatCount="indefinite"/>`}</circle>`;
+            }).join('') + `<path d="M0 ${-h * 1.140}l2 4.500 5 .5-4 3.200 1.400 5-4.400-2.800-4.400 2.800 1.400-5-4-3.200 5-.5z" fill="#ffd34d"/>`;
+
+            const adegan = document.createElement('div');
+            adegan.className = 'tb-adegan'; adegan.setAttribute('aria-hidden', 'true');
+            adegan.innerHTML = `<svg class="tb-hutan" width="100%" height="100%"></svg>${terbang}`;
+            const hutan = adegan.querySelector('.tb-hutan');
+            let lebarLama = 0;
+            function tanam() {
+                const L = Math.round(hutan.clientWidth), T = hutan.clientHeight;
+                if (!L || L === lebarLama) return;
+                lebarLama = L;
+                const bukit = (dasar, naik, fase) => x => T - dasar - naik * Math.sin(x / 95 + fase) - naik * .5 * Math.sin(x / 41 + fase * 2);
+                const tanah = (y, warna) => { let d = `M0 ${T}`; for (let x = 0; x <= L + 8; x += 8) d += `L${x} ${y(x).toFixed(1)}`; return `<path d="${d}L${L} ${T}Z" fill="${warna}"/>`; };
+                const barisan = (y, min, maks, jarak, isi) => {
+                    let hasil = '';
+                    for (let x = acak(-10, 10); x < L + 20; x += acak(jarak * .35, jarak * 1.7)) {
+                        const h = acak(min, maks);
+                        hasil += `<g transform="translate(${x.toFixed(1)} ${(y(x) + acak(2, 8)).toFixed(1)}) rotate(${acak(-4, 4).toFixed(1)})">${isi(h)}</g>`;
+                    }
+                    return hasil;
+                };
+                const jauh = bukit(44, 7, 1), tengah = bukit(24, 8, 3.200), dekat = bukit(9, 5, 5);
+                const bintang = Array.from({ length: Math.round(L / 11) }, () => `<circle cx="${acak(0, L)}" cy="${acak(4, T * .6)}" r="${acak(.4, 1.400)}" fill="#fff" opacity="${acak(.35, 1)}"/>`).join('');
+                hutan.innerHTML = bintang
+                    + `<circle cx="${L * .14}" cy="34" r="30" fill="#fff6d0" opacity=".12"/><circle cx="${L * .14}" cy="34" r="17" fill="#fff3c4"/><circle cx="${L * .14 + 5}" cy="30" r="3.500" fill="#efe0a4"/>`
+                    + barisan(jauh, 20, 40, 15, h => pinus(h, '#2b4a72')) + tanah(jauh, '#7f9cca')
+                    + barisan(tengah, 30, 62, 27, h => Math.random() < .14 ? gundul(h) : pinus(h, '#1d5560', '#b9d0ea')) + tanah(tengah, '#c6d8f1')
+                    + barisan(dekat, 40, 80, 60, h => pinus(h, Math.random() < .5 ? '#14503a' : '#1c6b45', '#fff') + (h > 62 ? lampuPohon(h) : ''))
+                    + tanah(dekat, '#f8fbff');
+            }
+            galeri.classList.add('tb-berkereta');
+            galeri.prepend(adegan);
+            tanam(); new ResizeObserver(tanam).observe(hutan);
+        }
+
+        function putarLagu() {
+            const i = playlist.findIndex(l => l.file === 'Last Christmas.mp3');
+            if (i < 0) return;
+            if (i !== currentSongIndex) { currentSongIndex = i; loadSong(i); }
+            if (audio.paused) playSong();
+        }
+
+        function rayakan() {
+            putarLagu();
+            if (sudah) return;
+            sudah = true;
+            topiSanta(); lampuHias(); keretaSanta();
+            tumpukanSalju(document.getElementById('musicPlayer'), 1);
+            document.querySelectorAll('.game-card').forEach(k => tumpukanSalju(k, .7));
+            if (!tenang) hujanSalju();
+        }
+
+        // --- tombol & layar kembang api ---
+        const tombol = document.createElement('button');
+        tombol.type = 'button'; tombol.className = 'tb-tombol'; tombol.setAttribute('aria-label', 'Kembang api tahun baru');
+        tombol.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>';
+        const layar = document.createElement('dialog');
+        layar.className = 'tb-layar'; layar.setAttribute('aria-label', 'Ucapan selamat tahun baru');
+        layar.innerHTML = `<canvas aria-hidden="true"></canvas><div class="tb-kartu"><h2>Selamat Tahun Baru <span>${tahun}</span></h2><p>Semoga tahun ini penuh cerita baik, lulus dengan hasil terbaik, dan kita tetap saling ingat.<br>Salam dari SECHTUPLE, XII 6.</p><button type="button">Tutup</button></div>`;
+        document.body.append(tombol, layar);
+
+        const kanvas = layar.querySelector('canvas'), warna = ['#ffd978', '#ff7a9c', '#7ec8ff', '#9dffb0', '#d7a6ff', '#ffffff'];
+        let putar = 0;
+        function mulai() {
+            const c = pas(kanvas); let api = [], lalu = performance.now(), berikut = 0;
+            function ledak(x, y) {
+                const w = warna[Math.floor(acak(0, warna.length))], n = 56;
+                for (let i = 0; i < n; i++) {
+                    const a = i / n * Math.PI * 2, v = acak(60, 210);
+                    api.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, umur: acak(.9, 1.7), w });
+                }
+            }
+            ledak(innerWidth * .25, innerHeight * .22); ledak(innerWidth * .75, innerHeight * .3);
+            putar = requestAnimationFrame(function jalan(t) {
+                const dt = Math.max(0, Math.min((t - lalu) / 1000, .05)); lalu = t;
+                if (t > berikut) { ledak(acak(.12, .88) * innerWidth, acak(.08, .6) * innerHeight); berikut = t + acak(350, 800); }
+                c.clearRect(0, 0, innerWidth, innerHeight);
+                api = api.filter(p => (p.umur -= dt) > 0);
+                api.forEach(p => {
+                    p.vx *= .975; p.vy = p.vy * .975 + 70 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+                    c.globalAlpha = Math.min(1, p.umur); c.strokeStyle = p.w; c.lineWidth = 2.4; c.lineCap = 'round';
+                    c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * .06, p.y - p.vy * .06); c.stroke();
+                });
+                c.globalAlpha = 1;
+                putar = requestAnimationFrame(jalan);
+            });
+        }
+        const henti = () => cancelAnimationFrame(putar);
+        tombol.onclick = () => { rayakan(); layar.showModal(); henti(); if (!tenang) mulai(); };
+        layar.querySelector('button').onclick = () => layar.close();
+        layar.addEventListener('close', henti);
     })();
     </script>
 </body>
