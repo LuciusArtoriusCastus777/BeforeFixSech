@@ -1614,13 +1614,20 @@ seek.addEventListener('change', () => {
     @media (prefers-reduced-motion:reduce) { .tb-terbang { animation:none; left:5%; } .tb-terbang svg { animation:none; } }
     .tb-tombol { position:fixed; top:68px; right:14px; z-index:1000; width:46px; height:46px; box-sizing:border-box; padding:0; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(10,27,61,.62); color:#ffd978; cursor:pointer; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px rgba(0,8,32,.35); -webkit-backdrop-filter:blur(12px) saturate(1.6); backdrop-filter:blur(12px) saturate(1.6); transition:transform .25s cubic-bezier(.3,1.5,.5,1); }
     .tb-tombol:active { transform:scale(.88); }
-    .tb-tombol svg { width:25px; height:25px; }
+    .tb-tombol svg { width:30px; height:30px; overflow:visible; }
+    .tb-tombol:not(.tb-dibuka) svg { animation:tb-goyang 2.4s ease-in-out infinite; transform-origin:50% 90%; }
+    .tb-tombol:not(.tb-dibuka)::after { content:''; position:absolute; inset:-2px; border-radius:50%; border:2px solid #ffd34d; animation:tb-denyut 2.4s ease-out infinite; }
+    .tb-tutup { transition:transform .35s cubic-bezier(.3,1.7,.5,1); }
+    .tb-dibuka .tb-tutup { transform:translate(-1px,-5px) rotate(-9deg); transform-origin:16px 14px; }
+    @keyframes tb-goyang { 0%,55%,100% { transform:none; } 62% { transform:rotate(-14deg) scale(1.08); } 70% { transform:rotate(12deg) scale(1.08); } 78% { transform:rotate(-8deg); } 86% { transform:rotate(5deg); } }
+    @keyframes tb-denyut { 0%,55% { opacity:0; transform:scale(1); } 62% { opacity:.9; } 100% { opacity:0; transform:scale(1.45); } }
+    @media (prefers-reduced-motion:reduce) { .tb-tombol svg, .tb-tombol::after { animation:none !important; } .tb-tombol::after { display:none; } }
     body:has(dialog[open]) .tb-tombol { display:none; }
     .tb-layar { position:fixed; inset:0; width:100%; height:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:24px; border:0; background:rgba(3,9,28,.93); color:#fff; overflow:hidden; }
     .tb-layar[open] { display:grid; place-items:center; }
     .tb-layar canvas { position:absolute; inset:0; width:100%; height:100%; }
     .tb-kartu { position:relative; width:min(100%,380px); text-align:center; padding:34px 24px 26px; border-radius:32px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 25px 60px rgba(0,0,0,.45); -webkit-backdrop-filter:blur(10px) saturate(1.5); backdrop-filter:blur(10px) saturate(1.5); animation:tb-muncul .6s .5s cubic-bezier(.3,1.4,.5,1) both; }
-    .tb-kartu h2 { margin:0; font-family:'Bricolage Grotesque',sans-serif; font-size:2rem; line-height:1.1; color:#fff; }
+    .tb-kartu h2 { margin:0; font-family:'Bricolage Grotesque',sans-serif; font-size:1.7rem; line-height:1.2; color:#fff; text-wrap:balance; }
     .tb-tahun { position:relative; display:flex; justify-content:center; gap:4px; width:max-content; margin:26px auto 4px; font-size:5.2rem; line-height:1; font-weight:800; }
     .tb-tahun b { position:relative; display:block; font-weight:800; animation:tb-lompat .7s calc(.8s + var(--i) * .13s) cubic-bezier(.3,1.7,.5,1) both; }
     .tb-tahun i { display:block; font-style:normal; background:linear-gradient(110deg,#ffb921 20%,#fff6cf 40%,#ffd04a 55%,#e8930c 80%); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 0 #9c4a08) drop-shadow(0 0 14px rgba(255,190,50,.65)); animation:tb-kilau 2.6s calc(var(--i) * .15s) linear infinite; }
@@ -1642,7 +1649,7 @@ seek.addEventListener('change', () => {
         // <br> artinya pindah baris
         // ============================================================
         const JUDUL_UCAPAN = 'Merry Christmas & Happy New Year';
-        const ISI_UCAPAN = 'Semoga tahun ini penuh cerita baik, cita cita yang sebelumnya terpenuhi, dan kita tetap saling ingat.<br>Salam dari SECHTUPLE, XII 6.';
+        const ISI_UCAPAN = 'Semoga tahun ini penuh cerita baik, cita-cita yang belum tercapai bisa terwujud, dan kita tetap saling ingat.<br>Salam dari SECHTUPLE, XII 6.';
 
         const kini = new Date(), bln = kini.getMonth(), tgl = kini.getDate();
         if (!((bln === 11 && tgl >= 20) || (bln === 0 && tgl <= 7))) return;
@@ -1874,7 +1881,7 @@ seek.addEventListener('change', () => {
         // --- tombol & layar kembang api ---
         const tombol = document.createElement('button');
         tombol.type = 'button'; tombol.className = 'tb-tombol'; tombol.setAttribute('aria-label', 'Kembang api tahun baru');
-        tombol.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>';
+        tombol.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="15" width="20" height="13" rx="2.5" fill="#d62839"/><g class="tb-tutup"><rect x="4" y="10" width="24" height="7" rx="2" fill="#ef3f52"/><path d="M16 10C13 3 6 4 8 8c1 2 5 2 8 2zm0 0c3-7 10-6 8-2-1 2-5 2-8 2z" fill="#ffd34d"/><rect x="13.8" y="10" width="4.4" height="7" fill="#ffd34d"/></g><rect x="13.8" y="17" width="4.4" height="11" fill="#ffd34d"/></svg>';
         const layar = document.createElement('dialog');
         layar.className = 'tb-layar'; layar.setAttribute('aria-label', 'Ucapan selamat tahun baru');
         // angka tahun dihias: emas berkilau, topi santa, dan percikan kembang api
@@ -1912,7 +1919,7 @@ seek.addEventListener('change', () => {
             });
         }
         const henti = () => cancelAnimationFrame(putar);
-        tombol.onclick = () => { rayakan(); layar.showModal(); henti(); if (!tenang) mulai(); };
+        tombol.onclick = () => { tombol.classList.add('tb-dibuka'); rayakan(); layar.showModal(); henti(); if (!tenang) mulai(); };
         layar.querySelector('button').onclick = () => layar.close();
         layar.addEventListener('close', henti);
     })();
