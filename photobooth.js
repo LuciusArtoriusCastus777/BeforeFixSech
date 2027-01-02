@@ -1,13 +1,23 @@
-// ===== PHOTOBOOTH SECHTUPLE =====
+// ===== PHOTOBOOTH SECHSTUPLE =====
 // Semua foto diproses di HP masing-masing, tidak dikirim ke mana pun.
 (() => {
-    const slots3 = (x, w, h, ys) => ys.map(y => ({ x, y, w, h }));
-    // Mau nambah bingkai? Tambah satu baris di sini (file PNG dengan lubang transparan).
+    const boxes = (...list) => list.map(([x, y, w, h]) => ({ x, y, w, h }));
+    // Mau nambah bingkai? Tambah satu baris di sini (file PNG/WebP dengan lubang transparan).
+    // Tiap lubang ditulis [kiri, atas, lebar, tinggi] dalam piksel gambar bingkai.
     const FRAMES = [
-        { id: 'navy', name: 'Retro Navy', file: 'booth-navy.png', w: 659, h: 1999, slots: slots3(59, 538, 467, [258, 766, 1275]) },
-        { id: 'putih', name: 'Hutan Putih', file: 'booth-putih.png', w: 659, h: 1999, slots: slots3(60, 537, 466, [258, 767, 1275]) },
-        { id: 'playlist3', name: 'Playlist 3 Foto', file: 'booth-playlist3.png', w: 646, h: 1999, music: true, slots: slots3(66, 515, 362, [304, 726, 1147]) },
-        { id: 'playlist2', name: 'Playlist 2 Foto', file: 'booth-playlist2.png', w: 646, h: 1999, music: true, slots: [{ x: 65, y: 304, w: 515, h: 576 }, { x: 65, y: 929, w: 515, h: 580 }] }
+        { id: 'navy', name: 'Retro Navy', file: 'booth-navy.webp', w: 632, h: 1966, slots: boxes([45, 240, 536, 466], [45, 749, 536, 466], [45, 1257, 536, 467]) },
+        { id: 'putih', name: 'Hutan Putih', file: 'booth-putih.webp', w: 632, h: 1970, slots: boxes([48, 244, 536, 466], [48, 753, 536, 466], [48, 1262, 536, 465]) },
+        { id: 'playlist3', name: 'Playlist 3 Foto', file: 'booth-playlist3.webp', w: 646, h: 1999, music: true, slots: boxes([66, 304, 515, 361], [66, 726, 515, 361], [66, 1147, 515, 362]) },
+        { id: 'playlist2', name: 'Playlist 2 Foto', file: 'booth-playlist2.webp', w: 646, h: 1999, music: true, slots: boxes([65, 304, 515, 576], [65, 929, 515, 580]) },
+        { id: 'checker', name: 'Kucing Catur', file: 'booth-checker.webp', w: 662, h: 1999, slots: boxes([62, 281, 538, 450], [124, 848, 411, 428], [84, 1417, 501, 356]) },
+        { id: 'rantai', name: 'Kucing Rantai', file: 'booth-rantai.webp', w: 664, h: 1999, slots: boxes([101, 231, 469, 469], [64, 828, 551, 477], [59, 1393, 459, 372]) },
+        { id: 'vintage-merah', name: 'Scrapbook Merah', file: 'booth-vintage-merah.webp', w: 646, h: 1999, slots: boxes([104, 417, 467, 337], [105, 856, 466, 337], [102, 1294, 469, 337]) },
+        { id: 'vintage-biru', name: 'Scrapbook Biru', file: 'booth-vintage-biru.webp', w: 646, h: 1999, slots: boxes([81, 417, 467, 337], [79, 856, 469, 337], [79, 1294, 469, 337]) },
+        { id: 'notebook', name: 'Buku Kamera', file: 'booth-notebook.webp', w: 675, h: 2025, slots: boxes([155, 172, 359, 344], [155, 670, 359, 344], [155, 1170, 359, 344]) },
+        { id: 'film', name: 'Rol Film', file: 'booth-film.webp', w: 675, h: 2025, slots: boxes([68, 67, 539, 526], [68, 617, 539, 526], [68, 1167, 539, 526]) },
+        { id: 'cake', name: 'Film Kue', file: 'booth-cake.webp', w: 675, h: 2025, slots: boxes([138, 171, 398, 399], [139, 599, 397, 400], [139, 1027, 397, 399], [139, 1454, 397, 399]) },
+        { id: 'pixel', name: 'Pixel Memories', file: 'booth-pixel.webp', w: 675, h: 2025, slots: boxes([84, 340, 507, 433], [84, 824, 507, 433], [84, 1308, 507, 433]) },
+        { id: 'bestfriend', name: 'Best Friend', file: 'booth-bestfriend.webp', w: 675, h: 2025, slots: boxes([72, 115, 531, 322], [72, 484, 533, 322], [72, 854, 533, 322], [72, 1222, 531, 324]) }
     ];
     const SCALE = 2; // hasil unduhan 2x lebih tajam
 
@@ -53,7 +63,7 @@
 
     const dialog = document.createElement('dialog');
     dialog.id = 'booth';
-    dialog.setAttribute('aria-label', 'Photobooth SECHTUPLE');
+    dialog.setAttribute('aria-label', 'Photobooth SECHSTUPLE');
     dialog.innerHTML = `
     <div class="pb-wrap">
         <div class="pb-top">
@@ -390,7 +400,7 @@
             const c = document.createElement('canvas');
             drawResult(c, SCALE, false);
             try {
-                c.toBlob(blob => blob ? resolve(new File([blob], `sechtuple-${Date.now()}.png`, { type: 'image/png' })) : reject(new Error('kosong')), 'image/png');
+                c.toBlob(blob => blob ? resolve(new File([blob], `sechstuple-${Date.now()}.png`, { type: 'image/png' })) : reject(new Error('kosong')), 'image/png');
             } catch (err) { reject(err); }
         });
     }
@@ -455,7 +465,7 @@
         if (!editedText) {
             const song = playlist[currentSongIndex];
             $('pbTitle').value = song.title || song.file;
-            $('pbArtist').value = song.artist || 'SECHTUPLE Playlist';
+            $('pbArtist').value = song.artist || 'SECHSTUPLE Playlist';
         }
         dialog.showModal();
         // jam di bingkai selalu mengikuti waktu sekarang
